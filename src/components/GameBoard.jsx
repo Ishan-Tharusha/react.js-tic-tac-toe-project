@@ -1,4 +1,3 @@
-import { useState } from "react";
 
 const initialGameBoard = [
     [null,null,null],
@@ -6,17 +5,28 @@ const initialGameBoard = [
     [null,null,null],
 ];
 
-export default function GameBoard() {
+export default function GameBoard({onSelectSqure , turns}) {
 
-    const [gameBoard, setGameBoard] = useState(initialGameBoard);
+    let gameBoard = initialGameBoard;
 
-    function handleSelectSqure(rowIndex,colIndex){
-        setGameBoard((prevGameBoard)=>{
-            const updatedBoard = [...prevGameBoard.map(innerArray =>[...innerArray])];
-            updatedBoard[rowIndex][colIndex] = 'X';
-            return updatedBoard;
-        });
+    for (const turn of turns ) {
+        const {squre , player} = turn;  
+        const {row , col } = squre;
+
+        gameBoard[row][col] = player;
     }
+
+    // const [gameBoard, setGameBoard] = useState(initialGameBoard);
+
+    // function handleSelectSqure(rowIndex,colIndex){
+    //     setGameBoard((prevGameBoard)=>{
+    //         const updatedBoard = [...prevGameBoard.map(innerArray =>[...innerArray])];
+    //         updatedBoard[rowIndex][colIndex] = activePlayerSymbol;
+    //         return updatedBoard;
+    //     });
+
+    //     onSelectSqure();
+    // }
 
     return <ol id="game-board">
         {gameBoard.map((row , rowIndex)=>(
@@ -24,7 +34,7 @@ export default function GameBoard() {
                 <ol>
                     {row.map((playerSymbol,colIndex)=>(
                         <li key={colIndex}>
-                            <button onClick={() =>handleSelectSqure(rowIndex,colIndex)}>{playerSymbol}</button>
+                            <button onClick={ ()=>onSelectSqure(rowIndex,colIndex)}>{playerSymbol}</button>
                         </li>
                     ))}
                 </ol>
